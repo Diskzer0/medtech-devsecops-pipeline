@@ -108,9 +108,11 @@ jobs:
       - name: ZAP baseline scan
         run: |
           mkdir -p zap && chmod 777 zap
+          for i in 1 2 3; do docker pull ghcr.io/zaproxy/zaproxy:stable && break; echo "pull failed, retry $i"; sleep 10; done
           docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" \
             ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:8080 -J zap.json -I || true
+          test -f zap/zap.json || { echo "::error::ZAP produced no report - scan did not run"; exit 1; }
           cp zap/zap.json zap.json
       - name: Stop app
         if: always()
