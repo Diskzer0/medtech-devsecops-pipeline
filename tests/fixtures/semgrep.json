@@ -1,0 +1,6 @@
+{"results": [
+ {"check_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query", "path": "app/main.py", "start": {"line": 72, "col": 5}, "end": {"line": 72, "col": 40},
+  "extra": {"message": "Detected possible formatted SQL query. Use parameterized queries instead.", "severity": "ERROR", "metadata": {"cwe": ["CWE-89: SQL Injection"]}}},
+ {"check_id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true", "path": "app/main.py", "start": {"line": 85}, "extra": {"message": "Found 'subprocess' function with 'shell=True'.", "severity": "ERROR", "metadata": {}}},
+ {"check_id": "python.flask.security.audit.debug-enabled.debug-enabled", "path": "app/main.py", "start": {"line": 103}, "extra": {"message": "Detected Flask app with debug=True.", "severity": "WARNING", "metadata": {}}}
+], "errors": []}

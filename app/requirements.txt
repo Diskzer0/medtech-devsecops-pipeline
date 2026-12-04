@@ -1,0 +1,9 @@
+# PLANTED: outdated, vulnerable pins so the SCA scan has real CVEs to report.
+flask==2.0.1
+werkzeug==2.0.1
+jinja2==3.0.1
+itsdangerous==2.0.1
+click==8.0.1
+markupsafe==2.0.1
+pyyaml==5.3.1
+gunicorn==20.0.4

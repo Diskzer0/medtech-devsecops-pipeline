@@ -1,0 +1,7 @@
+[{"check_type": "terraform", "results": {"passed_checks": [], "failed_checks": [
+  {"check_id": "CKV_AWS_24", "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22", "file_path": "/infra/main.tf", "file_line_range": [36, 66], "resource": "aws_security_group.telemetry_api", "severity": null, "guideline": "https://docs.prismacloud.io/x"},
+  {"check_id": "CKV_AWS_144", "check_name": "Ensure that S3 bucket has cross-region replication enabled", "file_path": "/infra/main.tf", "file_line_range": [25, 27], "resource": "aws_s3_bucket.telemetry_logs", "severity": null, "guideline": null}
+ ]}, "summary": {"failed": 2}},
+ {"check_type": "dockerfile", "results": {"failed_checks": [
+  {"check_id": "CKV_DOCKER_3", "check_name": "Ensure that a user for the container has been created", "file_path": "/Dockerfile", "file_line_range": [1, 11], "resource": "/Dockerfile.", "severity": "LOW"}
+ ]}}]

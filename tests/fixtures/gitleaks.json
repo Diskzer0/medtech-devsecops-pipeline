@@ -1,0 +1,1 @@
+[{"RuleID": "generic-api-key", "Description": "Detected a Generic API Key", "File": "app/main.py", "StartLine": 27, "Secret": "REDACTED", "Match": "REDACTED"}]

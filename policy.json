@@ -1,0 +1,15 @@
+{
+  "description": "Security gate for the telemetry service. A build fails when the count of active findings at a severity exceeds its limit.",
+  "fail_on": {
+    "critical": 0,
+    "high": 0
+  },
+  "ignore": [
+    {
+      "rule_id": "CKV_AWS_144",
+      "reason": "Cross-region replication not required for demo log bucket (risk accepted).",
+      "owner": "aaron",
+      "expires": "2027-06-30"
+    }
+  ]
+}
