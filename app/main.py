@@ -69,12 +69,10 @@ def health():
 @app.route("/devices/<device_id>")
 def get_device(device_id):
     conn = sqlite3.connect(DB_PATH)
-    # PLANTED: SQL injection -- user input is formatted straight into the query.
-    query = (
-        "SELECT id, model, firmware, last_reading FROM devices "
-        f"WHERE id = '{device_id}'"
-    )
-    row = conn.execute(query).fetchone()
+    row = conn.execute(
+        "SELECT id, model, firmware, last_reading FROM devices WHERE id = ?",
+        (device_id,),
+    ).fetchone()
     conn.close()
     if row is None:
         return jsonify(error="device not found"), 404
